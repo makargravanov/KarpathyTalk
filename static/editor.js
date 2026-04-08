@@ -375,6 +375,17 @@ function updateTextareaCount(textarea) {
     charCount.style.color = limit > 0 && len > Math.floor(limit * 0.95) ? '#d1242f' : '';
 }
 
+// === Ctrl+Enter to submit ===
+document.querySelectorAll('.compose-form textarea').forEach(function(textarea) {
+    textarea.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+            e.preventDefault();
+            var form = textarea.closest('form');
+            if (form) form.submit();
+        }
+    });
+});
+
 // === Image paste & drag-drop ===
 document.querySelectorAll('.editor textarea').forEach(function(textarea) {
     textarea.addEventListener('input', function() {
